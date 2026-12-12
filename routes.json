@@ -1,0 +1,4 @@
+[
+  { "from": "BOD", "fromName": "Bordeaux", "to": "LIS", "toName": "Lisbonne",  "depart": "2027-04-16", "retour": "2027-04-20", "objectif": 90 },
+  { "from": "BOD", "fromName": "Bordeaux", "to": "RAK", "toName": "Marrakech", "depart": "2027-05-07", "retour": "2027-05-14", "objectif": 130 }
+]

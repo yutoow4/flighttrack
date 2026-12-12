@@ -1,0 +1,44 @@
+name: Relevé des prix
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [routes.json, tracker.py, "site/**", ".github/workflows/releve.yml"]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: releve
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - name: Relever les prix
+        id: prix
+        continue-on-error: true
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python tracker.py
+      - name: Enregistrer l'historique
+        run: |
+          git config user.name "radar-vols"
+          git config user.email "actions@users.noreply.github.com"
+          git add site/data.js
+          git diff --cached --quiet || (git commit -m "Relevé des prix" && git pull --rebase && git push)
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - uses: actions/deploy-pages@v4
+        id: deploy
+      - name: Signaler l'échec du relevé
+        if: steps.prix.outcome == 'failure'
+        run: exit 1
