@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [routes.json, tracker.py, "site/**", ".github/workflows/releve.yml"]
+    paths: [routes.json, tracker.py, requirements.txt, "site/**", ".github/workflows/releve.yml"]
 permissions:
   contents: write
   pages: write
