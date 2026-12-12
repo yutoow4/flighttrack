@@ -33,6 +33,17 @@ def search(r):
             "escales": len(best.flights) - 1, "lien": q.url()}
 
 
+def retry(finder, r, tries=3, pause=3):
+    """Google renvoie parfois une erreur passagère : on réessaie."""
+    for attempt in range(1, tries + 1):
+        try:
+            return finder(r)
+        except Exception:
+            if attempt == tries:
+                raise
+            time.sleep(pause * attempt)
+
+
 def notify(title, message, link):
     topic = os.environ.get("NTFY_TOPIC")
     if not topic:
@@ -62,7 +73,7 @@ def update(routes, old, finder=search, sender=notify, now=None, pause=3):
             entry["erreur"] = "Date de départ passée"
             continue
         try:
-            vol = finder(r)
+            vol = retry(finder, r, pause=pause)
         except Exception as e:  # le scraper peut casser de mille façons
             failures += 1
             entry["erreur"] = "Dernier relevé impossible"
