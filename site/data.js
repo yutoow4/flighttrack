@@ -1,5 +1,5 @@
 window.RADAR = {
- "maj": "2026-12-12T17:03+00:00",
+ "maj": "2026-12-12T17:04+00:00",
  "depot": "yutoow4/flighttrack",
  "routes": [
   {
@@ -11,10 +11,22 @@ window.RADAR = {
    "retour": "2027-04-20",
    "objectif": 90,
    "id": "BOD-LIS-2027-04-16-2027-04-20",
-   "historique": [],
+   "historique": [
+    [
+     "2026-12-12T17:04+00:00",
+     197
+    ]
+   ],
    "alerte": null,
-   "erreur": "Dernier relevé impossible",
-   "vol": null
+   "erreur": null,
+   "vol": {
+    "prix": 197,
+    "compagnies": [
+     "Vueling"
+    ],
+    "escales": 1,
+    "lien": "https://www.google.com/travel/flights/search?tfs=GhoSCjIwMjctMDQtMTZqBRIDQk9EcgUSA0xJUxoaEgoyMDI3LTA0LTIwagUSA0xJU3IFEgNCT0RCAQFIAZgBAQ==&hl=fr&curr=EUR"
+   }
   },
   {
    "from": "BOD",
@@ -28,6 +40,10 @@ window.RADAR = {
    "historique": [
     [
      "2026-12-12T17:03+00:00",
+     232
+    ],
+    [
+     "2026-12-12T17:04+00:00",
      232
     ]
    ],
