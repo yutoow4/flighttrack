@@ -44,18 +44,28 @@ def retry(finder, r, tries=3, pause=3):
             time.sleep(pause * attempt)
 
 
-def notify(title, message, link):
-    topic = os.environ.get("NTFY_TOPIC")
-    if not topic:
-        return False
-    body = json.dumps({"topic": topic, "title": title, "message": message, "click": link}).encode()
-    req = urllib.request.Request("https://ntfy.sh", data=body, headers={"Content-Type": "application/json"})
+def post(url, payload):
+    req = urllib.request.Request(url, data=json.dumps(payload).encode(),
+                                 headers={"Content-Type": "application/json"})
     try:
         urllib.request.urlopen(req, timeout=20).close()
         return True
-    except OSError as e:
+    except OSError as e:  # ne jamais afficher l'URL : elle contient le token
         print(f"::warning::alerte non envoyée : {e}")
         return False
+
+
+def notify(title, message, link):
+    """Envoie sur Telegram et/ou ntfy, selon les secrets présents."""
+    sent = []
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if token and chat:
+        sent.append(post(f"https://api.telegram.org/bot{token.strip()}/sendMessage",
+                         {"chat_id": chat.strip(), "text": f"{title}\n{message}\n{link}"}))
+    topic = os.environ.get("NTFY_TOPIC")
+    if topic:
+        sent.append(post("https://ntfy.sh", {"topic": topic, "title": title, "message": message, "click": link}))
+    return any(sent)
 
 
 def update(routes, old, finder=search, sender=notify, now=None, pause=3):
@@ -100,6 +110,10 @@ def update(routes, old, finder=search, sender=notify, now=None, pause=3):
 
 if __name__ == "__main__":
     routes = json.loads((ROOT / "routes.json").read_text(encoding="utf-8"))
+    if os.environ.get("RADAR_TEST") == "true":
+        ok = notify("Radar vols est connecté", "Les baisses de prix arriveront ici.",
+                    "https://github.com/" + os.environ.get("GITHUB_REPOSITORY", ""))
+        print("Message de test envoyé" if ok else "::warning::Aucun message de test envoyé")
     data, failures = update(routes, load())
     DATA.write_text(PREFIX + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
     if routes and failures == len(routes):
