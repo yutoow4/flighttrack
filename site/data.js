@@ -1,5 +1,5 @@
 window.RADAR = {
- "maj": "2026-12-16T17:25+00:00",
+ "maj": "2026-12-17T00:20+00:00",
  "depot": "yutoow4/flighttrack",
  "routes": [
   {
