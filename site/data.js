@@ -1,5 +1,5 @@
 window.RADAR = {
- "maj": "2026-12-31T06:51+00:00",
+ "maj": "2026-12-31T19:59+00:00",
  "depot": "yutoow4/flighttrack",
  "routes": [
   {
@@ -43,12 +43,16 @@ window.RADAR = {
     [
      "2026-12-22T23:19+00:00",
      210
+    ],
+    [
+     "2026-12-31T19:59+00:00",
+     203
     ]
    ],
    "alerte": null,
-   "erreur": "Dernier relevé impossible",
+   "erreur": null,
    "vol": {
-    "prix": 210,
+    "prix": 203,
     "compagnies": [
      "Vueling"
     ],
